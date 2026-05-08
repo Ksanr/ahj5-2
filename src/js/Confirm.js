@@ -12,7 +12,7 @@ export default class Confirm {
           </div>
         </div>
       `;
-      document.body.appendChild(overlay);
+      document.body.append(overlay);
 
       const handle = (e) => {
         const { action } = e.target.dataset;

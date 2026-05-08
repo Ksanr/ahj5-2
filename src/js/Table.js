@@ -19,20 +19,20 @@ export default class Table {
     TABLE_HEADERS.forEach((text) => {
       const th = document.createElement('th');
       th.textContent = text;
-      headerRow.appendChild(th);
+      headerRow.append(th);
     });
-    thead.appendChild(headerRow);
-    this.tableEl.appendChild(thead);
+    thead.append(headerRow);
+    this.tableEl.append(thead);
 
     const tbody = document.createElement('tbody');
     data.forEach((item) => {
       const row = this._createRow(item);
-      tbody.appendChild(row);
+      tbody.append(row);
     });
-    this.tableEl.appendChild(tbody);
+    this.tableEl.append(tbody);
 
     this.container.innerHTML = '';
-    this.container.appendChild(this.tableEl);
+    this.container.append(this.tableEl);
   }
 
   _createRow(item) {
@@ -41,26 +41,26 @@ export default class Table {
 
     const tdName = document.createElement('td');
     tdName.textContent = item.name;
-    tr.appendChild(tdName);
+    tr.append(tdName);
 
     const tdPrice = document.createElement('td');
     tdPrice.textContent = item.price;
-    tr.appendChild(tdPrice);
+    tr.append(tdPrice);
 
     const tdActions = document.createElement('td');
     const editBtn = document.createElement('button');
     editBtn.className = 'btn btn-icon edit-btn';
     editBtn.innerHTML = '✎';
     editBtn.addEventListener('click', () => this.onEdit(item.id));
-    tdActions.appendChild(editBtn);
+    tdActions.append(editBtn);
 
     const delBtn = document.createElement('button');
     delBtn.className = 'btn btn-icon delete-btn';
     delBtn.innerHTML = '✕';
     delBtn.addEventListener('click', () => this.onDelete(item.id));
-    tdActions.appendChild(delBtn);
+    tdActions.append(delBtn);
 
-    tr.appendChild(tdActions);
+    tr.append(tdActions);
     return tr;
   }
 }

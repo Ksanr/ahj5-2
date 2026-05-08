@@ -33,8 +33,8 @@ export default class Form {
     this.remove(); // удалить предыдущую форму, если осталась
     const wrapper = document.createElement('div');
     wrapper.innerHTML = FORM_TEMPLATE;
-    this.element = wrapper.firstElementChild; // .modal-overlay
-    document.body.appendChild(this.element);
+    this.element = wrapper.firstElementChild;
+    document.body.append(this.element);
 
     this._bindEvents();
     this._setTitle(item ? 'Редактировать товар' : 'Добавить товар');
