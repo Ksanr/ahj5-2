@@ -20,7 +20,7 @@ module.exports = (env, argv) => {
       path: path.resolve(__dirname, 'dist'),
       filename: 'bundle.[contenthash].js',
       clean: true,
-      publicPath: isProduction ? '/ahj-forms-editor/' : '/',
+      publicPath: isProduction ? './' : '/',
     },
     module: {
       rules: [
