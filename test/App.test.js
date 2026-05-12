@@ -9,7 +9,7 @@ describe('App (интеграция)', () => {
   beforeEach(() => {
     rootEl = document.createElement('div');
     rootEl.id = 'app';
-    document.body.appendChild(rootEl);
+    document.body.append(rootEl);
   });
 
   afterEach(() => {
